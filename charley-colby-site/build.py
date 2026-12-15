@@ -62,7 +62,7 @@ PROJECTS = [
     dict(slug="wurlitzer", cat="coursework", status="Complete", title="Wurlitzer 112A Restoration",
          hook="Brought a dead 1955 electric piano back to life.",
          card="Reverse-engineering a 1955 electric piano.",
-         specs=[("Type", "Personal project, independent study"), ("School", "Washington and Lee"), ("Year", "2023"), ("Goal", "Performance condition"), ("Result", "Fully playing, sold to a friend")],
+         specs=[("Type", "Independent study (coursework)"), ("School", "Washington and Lee"), ("Year", "2023"), ("Goal", "Performance condition"), ("Result", "Fully playing, sold to a friend")],
          story=[("The problem", "I bought a non-working 1955 Wurlitzer 112A online. It had a 2-prong cord, tired electronics and a pedal dampener that had stretched out over 70 years."),
                 ("Approach", "The goal was to get the keyboard back into performance condition. I rewired it with a grounded cord, rebuilt the amplifier, cleaned and resealed the pickup and tuned the tines. Original parts were hard to source, so I modeled and 3D printed a new dampening mechanism, two hammers and a pedal tensioner."),
                 ("Where it stands", "It plays well, and it sold to a close friend.")],
