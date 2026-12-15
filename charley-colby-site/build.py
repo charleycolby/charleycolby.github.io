@@ -255,13 +255,6 @@ def build_home():
     <div class="actions"><a class="btn" href="work.html">See the work</a><a class="btn ghost" href="about.html">About me</a></div>
   </div>
 </section>
-<section class="section"><div class="wrap">
-  <div class="strip">
-    <div><b>3 years</b><span>raft guiding, guest services and water utility work in Basalt, Colorado</span></div>
-    <div><b>M.S. ME</b><span>Mechanical Engineering at CU Boulder, focused on outdoor equipment</span></div>
-    <div><b>{sum(not p.get("quiet") for p in PROJECTS)} projects</b><span>from sketch and CAD to prototypes and field use</span></div>
-  </div>
-</div></section>
 <section class="section alt"><div class="wrap">
   <div class="sec-head"><h2>Featured builds</h2><a class="more" href="work.html">All projects</a></div>
   <div class="tiles">{feat}</div>
