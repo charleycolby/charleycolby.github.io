@@ -133,6 +133,17 @@ p { margin: 0; }
 .story h2 { font-size: 1.9rem; display: flex; align-items: center; gap: 14px; }
 .story h2::before { content: ""; width: 26px; height: 4px; background: var(--blaze); flex: none; }
 .story p { color: var(--ink); }
+/* Design considerations (collapsible) */
+.dc { border-top: 1px solid var(--line); }
+.dc details { border-bottom: 1px solid var(--line); }
+.dc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 2px;
+  font: 600 1.15rem/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--pine); }
+.dc summary::-webkit-details-marker { display: none; }
+.dc summary::after { content: "+"; font: 400 1.6rem/1 var(--body); color: var(--blaze); flex: none; transition: transform 0.2s ease; }
+.dc details[open] summary::after { transform: rotate(45deg); }
+.dc summary:hover { color: var(--ink); }
+.dc summary:focus-visible { outline: 2px solid var(--blaze); outline-offset: 3px; }
+.dc details p { padding: 0 2px 18px; color: var(--ink-soft); max-width: 68ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { font: 600 0.82rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.12em; padding: 8px 11px; background: var(--stone); color: var(--pine); }
 .section.alt .tags span { background: var(--stone); }

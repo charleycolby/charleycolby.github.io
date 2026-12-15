@@ -24,17 +24,26 @@ PROJECTS = [
                 ("Casting test", "I designed a two-part mold and cast a polyurethane handle. The cast part's density and weight didn't suit this handle, but it was a hands-on lesson in mold design and the casting process."),
                 ("Where it stands", "In user and stress testing. Next, it moves to a retractable belt clip so there's no extra tool to manage on the roof.")],
          tags=["Human factors", "User interviews", "Fusion", "Stress analysis", "Mold design", "Prototyping"],
-         photos=[("solar-mouse-stress", "Panel frame (6063 aluminum) cross-section stress under a 25 kg panel at three grip positions", "fit"),
-                 ("solar-mouse-1", "Panel Carrier V9, two-piece body"), ("solar-mouse-2", "Engineering drawing, Panel Carrier V9 (mm)", "fit"),
+         design=[("Angled 15° for a neutral wrist", "Carrying a panel by its bare frame forces the wrist to bend. The grip face is set at 15° so the wrist stays closer to a neutral position through each lift and carry, which adds up over a full day of installs."),
+                 ("Contoured to the hand", "Instead of a flat block, the body follows the curve of a closed hand. Grip pressure spreads across the palm and fingers rather than concentrating on the thin edge of the aluminum frame."),
+                 ("Separates into two halves", "The two-piece body comes apart, so installers can run it as one handle or split it for a two-handed carry. Spreading the load across both hands gives better control of a large panel on the roof."),
+                 ("Clips on without slowing the install", "Speed is the installers' top priority, so the handle clips straight onto standard aluminum panel frames with no fasteners or setup. An aid that adds time on the roof won't get used, however good the ergonomics.")],
+         photos=[("solar-mouse-1", "Panel Carrier V9, two-piece body"),
+                 ("solar-mouse-stress", "Panel frame (6063 aluminum) cross-section stress under a 25 kg panel at three grip positions", "fit"),
+                 ("solar-mouse-2", "Engineering drawing, Panel Carrier V9 (mm)", "fit"),
                  ("solar-mouse-4", "Two-part mold for a cast polyurethane handle")]),
     dict(slug="camping-pad", cat="personal", status="Built", title="Car Camping Pad",
          hook="A sleeping platform built into the back of my SUV, with storage underneath for gear.",
          card="Sleep platform with gear storage below.",
-         specs=[("Type", "Personal project"), ("Status", "Built and in use"), ("Materials", "Plywood deck and frame, carpeted top"), ("Layout", "Two open storage bays under the deck")],
-         story=[("The build", "A plywood deck sits over a two-bay frame that fits the cargo area, so the top becomes a flat bed and the bays below hold gear and bins. The top is carpeted for comfort and to keep things from sliding."),
+         specs=[("Type", "Personal project"), ("Status", "Built and in use"), ("Requirement", "One-person install and removal"), ("Materials", "1 in. pine frame, 3/4 in. plywood deck, carpeted top"), ("Layout", "Modular deck, two open storage bays below")],
+         story=[("Approach", "The platform had to work as a bed on trips and get out of the way the rest of the time. That set three priorities: a modular deck so the back seats stay usable, a bed longer than standard cargo-area layouts allow, and a build light enough for one person to install and remove alone."),
+                ("The build", "A 3/4 in. plywood deck sits over a 1 in. pine frame with two bays that fit the cargo area, so the top becomes a flat bed and the bays below hold gear and bins. The top is carpeted for comfort and to keep things from sliding."),
                 ("Where it stands", "Built and used on trips. Build details, dimensions and lessons for a second version are coming soon.")],
-         tags=["Woodworking", "Packaging design", "Vehicle fit"],
-         photos=[("camping-pad-1", "Finished platform with carpeted deck"), ("camping-pad-2", "Plywood frame with two storage bays, before carpet")]),
+         design=[("Removable torso section (top priority)", "The most important design consideration. The torso section of the deck lifts out on its own, so the rear seats can be used without pulling the whole platform. The modular layout lets one build work as a camping bed and an everyday car."),
+                 ("Adjustable headrest extension", "An adjustable headrest section extends the deck beyond where standard cargo-area layouts stop, so there's room to lie fully flat."),
+                 ("Light enough for a one-person install", "A core requirement was that one person can install and remove the platform alone. A 1 in. pine frame and a 3/4 in. plywood deck keep the weight down while staying solid enough to sleep on.")],
+         tags=["Woodworking", "Modular design", "Packaging design", "Vehicle fit"],
+         photos=[("camping-pad-1", "Finished platform with carpeted deck"), ("camping-pad-2", "Pine frame with two storage bays under the plywood deck, before carpet")]),
     dict(slug="fork-mount", cat="personal", status="In testing", title="Bikepacking Fork Mount",
          hook="A custom fork mount that carries a stove kit on long bikepacking trips.",
          card="Stove-kit carrier for fork cage mounts.",
@@ -232,6 +241,12 @@ def build_project(i):
     specs = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in p["specs"])
     story = "".join(f"<section><h2>{e(h)}</h2><p>{e(t)}</p></section>" for h, t in p["story"])
     tags = "".join(f"<span>{e(t)}</span>" for t in p["tags"])
+    if p.get("design"):
+        items = "".join(f"<details><summary>{e(h)}</summary><p>{e(t)}</p></details>" for h, t in p["design"])
+        dsec = f'<section class="design"><h2>Design considerations</h2><div class="dc">{items}</div></section>'
+        secs = [f"<section><h2>{e(h)}</h2><p>{e(t)}</p></section>" for h, t in p["story"]]
+        at = next((i + 1 for i, (h, _) in enumerate(p["story"]) if h == "Approach"), len(secs))
+        story = "".join(secs[:at] + [dsec] + secs[at:])
     rest = p["photos"][1:]
     if rest:
         figs = "".join(
