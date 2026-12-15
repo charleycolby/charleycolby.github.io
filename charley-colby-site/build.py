@@ -135,9 +135,43 @@ FEATURED = ["solar-mouse", "fork-mount", "wurlitzer"]
 
 FIT = ' class="fit"'  # a photo listed as (stem, caption, "fit") is shown whole
 
-MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 L12 9 L17 17 L21 12 L30 27 Z" fill="none" '
-        'stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9 L14.5 13.5 L11 15" fill="none" '
-        'stroke="#75685b" stroke-width="2.4" stroke-linejoin="round"/></svg>')
+# CC Design logo: two short Bebas-style Cs whose bases are cut by a ridgeline silhouette,
+# with the ridge continuing just past the letters as a thin line. Drawn as paths so it
+# needs no web font. Coordinates: letters fill x 0-118, y 0-80 (baseline at 80).
+def _c(x):
+    w, h, t = 56, 80, 17   # letter width, height, stroke
+    r, ri = w / 2, w / 2 - t
+    yt, yb = 32, h - 32    # where the C's arms end (its opening)
+    return (f"M{x+w} {yt}L{x+w} {r}A{r} {r} 0 0 0 {x} {r}L{x} {h-r}A{r} {r} 0 0 0 {x+w} {h-r}"
+            f"L{x+w} {yb}L{x+w-t} {yb}L{x+w-t} {h-r}A{ri} {ri} 0 0 1 {x+t} {h-r}L{x+t} {r}"
+            f"A{ri} {ri} 0 0 1 {x+w-t} {r}L{x+w-t} {yt}Z")
+
+
+RIDGE = [(-12, 79), (-2, 77), (9, 65), (20, 72), (30, 68), (44, 77), (60, 74), (78, 60), (96, 72), (106, 68), (122, 79), (130, 79)]
+LETTERS = _c(0) + _c(62)
+RIDGE_LINE = "M" + "L".join(f"{x} {y}" for x, y in RIDGE)
+ABOVE_RIDGE = "M-20 -10L140 -10L140 79" + "".join(f"L{x} {y}" for x, y in reversed(RIDGE)) + "L-20 79Z"
+
+
+def logo(uid, label=""):
+    """The CC mark in currentColor. uid keeps the clip id unique when a page shows it twice."""
+    a11y = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    return (f'<svg class="cc-mark" viewBox="-14 -2 146 84" {a11y}>'
+            f'<clipPath id="cc-{uid}"><path d="{ABOVE_RIDGE}"/></clipPath>'
+            f'<path d="{LETTERS}" fill="currentColor" clip-path="url(#cc-{uid})"/>'
+            f'<path d="{RIDGE_LINE}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>')
+
+
+def write_favicon():
+    """Navy tile with the cream CC mark, for the browser tab."""
+    (ROOT / "assets" / "favicon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+        '<rect width="32" height="32" rx="6" fill="#1E2D4A"/>'
+        '<g transform="translate(4.2 8) scale(0.2)">'
+        f'<clipPath id="r"><path d="{ABOVE_RIDGE}"/></clipPath>'
+        f'<path d="{LETTERS}" fill="#F4F1EA" clip-path="url(#r)"/>'
+        f'<path d="{RIDGE_LINE}" fill="none" stroke="#F4F1EA" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        '</g></svg>\n')
 
 
 def page(title, body, depth=0, active="", desc="", og_img="images/hero-ridge.jpg"):
@@ -160,12 +194,12 @@ def page(title, body, depth=0, active="", desc="", og_img="images/hero-ridge.jpg
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="{up}index.html">{MARK}Charley Colby</a>
+  <a class="brand" href="{up}index.html">{logo("head")}Charley Colby</a>
   <nav class="site-nav" aria-label="Main">{nav}</nav>
 </div></header>
 <main>
@@ -213,6 +247,7 @@ def build_home():
 <section class="hero">
   <img src="images/hero-ridge.jpg" alt="Hiker on a ridge above a glacial valley">
   <div class="wrap">
+    <div class="lockup">{logo("hero", "CC Design")}<span aria-hidden="true">Design</span></div>
     <span class="kicker">Mechanical engineer · Outdoor product design</span>
     <h1>Gear built for time outside.</h1>
     <p class="lede">I'm Charley Colby, a mechanical engineering master's student at CU Boulder. After three years guiding rafts and running utility systems in the Roaring Fork Valley, I design outdoor gear based on what I've seen work and fail in the field.</p>
@@ -366,6 +401,7 @@ def build_contact():
 
 def main():
     (ROOT / "projects").mkdir(exist_ok=True)
+    write_favicon()
     (ROOT / "index.html").write_text(build_home())
     (ROOT / "work.html").write_text(build_work())
     (ROOT / "about.html").write_text(build_about())
