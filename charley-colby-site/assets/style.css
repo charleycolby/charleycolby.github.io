@@ -1,11 +1,11 @@
 /* Layout idea: outdoor gear catalog. Big photography, condensed trail-sign headlines,
-   product-style project tiles with spec sheets, neutral charcoal and taupe, accent used sparingly. */
+   product-style project tiles with spec sheets, navy and taupe, accent used sparingly. */
 :root {
   --stone: #ecebe4;      /* page ground */
   --paper: #f7f6f1;      /* cards, panels */
   --ink: #1c211e;        /* text */
   --ink-soft: #565d58;   /* secondary text */
-  --pine: #3a3e42;       /* charcoal (main dark tone) */
+  --pine: #1e2d4a;       /* navy (main dark tone, matches the CC logo) */
   --blaze: #75685b;      /* warm taupe accent, used sparingly */
   --line: #d3d1c7;       /* rules */
   --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -34,7 +34,7 @@ p { margin: 0; }
 .site-head { position: sticky; top: 0; z-index: 20; background: var(--pine); color: var(--paper); }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
 .brand { font: 700 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--paper); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.brand svg { height: 28px; width: 49px; flex: none; }
+.brand svg { height: 36px; width: 63px; flex: none; }
 
 /* CC Design lockup on the home hero */
 .lockup { display: grid; justify-items: center; gap: 6px; width: clamp(110px, 12vw, 150px); color: var(--paper); margin-bottom: 6px; }
@@ -54,7 +54,7 @@ p { margin: 0; }
 /* Hero */
 .hero { position: relative; color: #fff; background: var(--pine); overflow: hidden; }
 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 28, 21, 0.78) 0%, rgba(16, 28, 21, 0.35) 55%, rgba(16, 28, 21, 0.05) 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 22, 40, 0.78) 0%, rgba(14, 22, 40, 0.35) 55%, rgba(14, 22, 40, 0.05) 100%); }
 .hero .wrap { position: relative; z-index: 1; padding-block: clamp(90px, 14vw, 170px) clamp(60px, 9vw, 110px); display: grid; gap: 22px; }
 .kicker { font: 600 0.95rem/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.22em; color: var(--blaze); }
 .hero .kicker { color: #d8cfc4; }
@@ -200,11 +200,14 @@ p { margin: 0; }
 .cta .wrap { padding-block: 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .cta h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 18ch; }
 .cta .btn { background: var(--pine); }
-.cta .btn:hover { background: #2c2f32; }
+.cta .btn:hover { background: #15203a; }
 
 /* Footer */
-.site-foot { background: #2a2d30; color: rgba(247, 246, 241, 0.75); }
-.site-foot .wrap { padding-block: 34px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.95rem; }
+.site-foot { background: #15203a; color: rgba(247, 246, 241, 0.75); }
+.site-foot .wrap { padding-block: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 0.95rem; }
+.foot-logo { display: grid; justify-items: center; gap: 4px; width: 78px; color: var(--paper); text-decoration: none; }
+.foot-logo svg { width: 100%; height: auto; display: block; }
+.foot-logo span { font: 400 0.72rem/1 "Bebas Neue", var(--display); text-transform: uppercase; letter-spacing: 0.5em; padding-left: 0.5em; }
 .site-foot a { color: var(--paper); }
 
 @media (max-width: 900px) {

@@ -163,14 +163,14 @@ def logo(uid, label=""):
 
 
 def write_favicon():
-    """Navy tile with the cream CC mark, for the browser tab."""
+    """Cream tile with the navy CC mark, for the browser tab."""
     (ROOT / "assets" / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
-        '<rect width="32" height="32" rx="6" fill="#1E2D4A"/>'
+        '<rect width="32" height="32" rx="6" fill="#F4F1EA"/>'
         '<g transform="translate(4.2 8) scale(0.2)">'
         f'<clipPath id="r"><path d="{ABOVE_RIDGE}"/></clipPath>'
-        f'<path d="{LETTERS}" fill="#F4F1EA" clip-path="url(#r)"/>'
-        f'<path d="{RIDGE_LINE}" fill="none" stroke="#F4F1EA" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<path d="{LETTERS}" fill="#1E2D4A" clip-path="url(#r)"/>'
+        f'<path d="{RIDGE_LINE}" fill="none" stroke="#1E2D4A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
         '</g></svg>\n')
 
 
@@ -199,13 +199,14 @@ def page(title, body, depth=0, active="", desc="", og_img="images/hero-ridge.jpg
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="{up}index.html">{logo("head")}Charley Colby</a>
+  <a class="brand" href="{up}index.html" aria-label="Charley Colby, home">{logo("head")}</a>
   <nav class="site-nav" aria-label="Main">{nav}</nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
+  <a class="foot-logo" href="{up}index.html" aria-label="CC Design, home">{logo("foot")}<span aria-hidden="true">Design</span></a>
   <span>Charley Colby · Boulder, Colorado</span>
   <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span>
 </div></footer>
@@ -249,7 +250,7 @@ def build_home():
   <div class="wrap">
     <div class="lockup">{logo("hero", "CC Design")}<span aria-hidden="true">Design</span></div>
     <span class="kicker">Mechanical engineer · Outdoor product design</span>
-    <h1>Gear built for time outside.</h1>
+    <h1>Charley Colby</h1>
     <p class="lede">I'm Charley Colby, a mechanical engineering master's student at CU Boulder. After three years guiding rafts and running utility systems in the Roaring Fork Valley, I design outdoor gear based on what I've seen work and fail in the field.</p>
     <div class="actions"><a class="btn" href="work.html">See the work</a><a class="btn ghost" href="about.html">About me</a></div>
   </div>
